@@ -4,170 +4,313 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lovinno Awesome Enterprise - Wholesalers Hub Portal</title>
-    <!-- Tailwind CSS for modern mobile UI -->
-    <script src="https://tailwindcss.com"></script>
     <style>
-        @import url('https://googleapis.com');
-        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        /* Self-contained styling variables */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+        body {
+            background-color: #0f172a;
+            color: #f1f5f9;
+            min-height: 100vh;
+            padding-bottom: 160px;
+        }
+        header {
+            background-color: #000000;
+            text-align: center;
+            padding: 20px 16px;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            border-bottom: 2px solid rgba(220, 38, 38, 0.3);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5);
+        }
+        .badge {
+            display: inline-block;
+            background-color: #dc2626;
+            color: #ffffff;
+            font-size: 10px;
+            font-weight: 900;
+            text-transform: uppercase;
+            padding: 2px 8px;
+            border-radius: 4px;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+        }
+        h1 {
+            font-size: 19px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            color: #ffffff;
+        }
+        h1 span { color: #ef4444; }
+        .sub-tag {
+            font-size: 11px;
+            color: #94a3b8;
+            margin-top: 4px;
+        }
+        main {
+            max-w: 440px;
+            margin: 0 auto;
+            padding: 24px 16px;
+        }
+        .hook-card {
+            background: linear-gradient(to right, #450a0a, #0f172a);
+            border: 1px solid rgba(239, 68, 68, 0.4);
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 24px;
+        }
+        .hook-title {
+            color: #f87171;
+            font-weight: 700;
+            font-size: 12px;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+        .hook-desc {
+            font-size: 12px;
+            color: #cbd5e1;
+            line-height: 1.5;
+        }
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+        .section-title {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #94a3b8;
+        }
+        .update-tag {
+            font-size: 10px;
+            background-color: #1e293b;
+            color: #cbd5e1;
+            padding: 2px 8px;
+            border-radius: 9999px;
+            font-weight: 700;
+        }
+        .product-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .product-card {
+            background-color: rgba(2, 6, 23, 0.6);
+            border: 1px solid #1e293b;
+            border-radius: 16px;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: border 0.3s;
+        }
+        .product-card:hover {
+            border-color: rgba(239, 68, 68, 0.3);
+        }
+        .product-info {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        .product-icon {
+            width: 64px;
+            height: 64px;
+            background-color: #0f172a;
+            border: 1px solid #1e293b;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+        }
+        .product-details h3 {
+            font-size: 14px;
+            font-weight: 700;
+            color: #ffffff;
+        }
+        .moq-tag {
+            display: inline-block;
+            background-color: #1e293b;
+            color: #94a3b8;
+            font-size: 10px;
+            font-weight: 600;
+            padding: 2px 6px;
+            border-radius: 4px;
+            margin-top: 4px;
+        }
+        .price {
+            font-size: 14px;
+            font-weight: 900;
+            color: #ef4444;
+            margin-top: 6px;
+        }
+        .price span {
+            font-size: 10px;
+            font-weight: 500;
+            color: #94a3b8;
+        }
+        .add-btn {
+            background-color: #dc2626;
+            color: #ffffff;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 10px 18px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .selected-btn {
+            background-color: #059669 !important;
+        }
+        .footer-note {
+            text-align: center;
+            font-size: 11px;
+            color: #64748b;
+            margin-top: 32px;
+            line-height: 1.5;
+        }
+        .sticky-drawer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            max-width: 440px;
+            margin: 0 auto;
+            background-color: #020617;
+            border-top: 1px solid #1e293b;
+            padding: 20px;
+            border-radius: 24px 24px 0 0;
+            box-shadow: 0 -10px 25px -5px rgba(0, 0, 0, 0.7);
+            z-index: 100;
+        }
+        .drawer-metrics {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+        .label-total {
+            font-size: 10px;
+            color: #94a3b8;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .amount {
+            font-size: 20px;
+            font-weight: 800;
+            color: #ffffff;
+        }
+        .count-badge {
+            font-size: 12px;
+            font-weight: 700;
+            color: #f87171;
+            background-color: rgba(69, 10, 10, 0.6);
+            border: 1px solid rgba(127, 29, 29, 0.4);
+            padding: 4px 12px;
+            border-radius: 9999px;
+        }
+        .action-btn {
+            width: 100%;
+            background-color: #dc2626;
+            color: #ffffff;
+            font-weight: 800;
+            font-size: 14px;
+            padding: 16px;
+            border: none;
+            border-radius: 16px;
+            cursor: pointer;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 14px rgba(220, 38, 38, 0.3);
+        }
     </style>
 </head>
-<body class="bg-slate-900 text-slate-100 min-h-screen">
+<body>
 
-    <!-- Premium Sticky Brand Top Bar -->
-    <header class="bg-black/80 backdrop-blur-md text-center py-5 px-4 sticky top-0 z-50 border-b border-red-600/30 shadow-xl">
-        <div class="inline-block bg-red-600 text-[10px] font-black uppercase px-2 py-0.5 rounded tracking-widest mb-1 animate-pulse">
-            WHOLESALE HUB
-        </div>
-        <h1 class="text-lg md:text-xl font-extrabold tracking-tight text-white uppercase">
-            LOVINNO AWESOME <span class="text-red-500">ENTERPRISE</span>
-        </h1>
-        <p class="text-[11px] text-slate-400 font-medium tracking-wide mt-0.5">
-            📍 Direct Importers of Trending Household, Beauty & Souvenirs
-        </p>
+    <header>
+        <div class="badge">Wholesale Hub</div>
+        <h1>LOVINNO AWESOME <span>ENTERPRISE</span></h1>
+        <div class="sub-tag">Direct Importers of Trending Household, Beauty & Souvenirs</div>
     </header>
 
-    <!-- Main Mobile Container -->
-    <main class="max-w-md mx-auto px-4 py-6 pb-40">
-        
-        <!-- Psychology Hook: Urgent Banner -->
-        <div class="bg-gradient-to-r from-red-950 to-slate-900 border border-red-500/40 rounded-2xl p-4 mb-6 shadow-lg shadow-red-950/20">
-            <div class="flex items-center space-x-2 text-red-400 font-bold text-xs uppercase tracking-wider mb-1">
-                <span>🎯</span> <span>Interactive Demo Portal</span>
-            </div>
-            <p class="text-xs text-slate-300 leading-relaxed">
-                Customers select items, select quantities, and hit send. A perfectly computed invoice arrives in your chat instantly. **No manual typing needed.**
-            </p>
+    <main>
+        <div class="hook-card">
+            <div class="hook-title">🎯 Interactive Demo Portal</div>
+            <div class="hook-desc">Customers select items, select quantities, and hit send. A perfectly computed invoice arrives in your chat instantly. **No manual typing needed.**</div>
         </div>
 
-        <div class="flex justify-between items-center mb-4">
-            <h2 class="text-xs font-bold uppercase tracking-widest text-slate-400">🔥 Current Stock List</h2>
-            <span class="text-[10px] bg-slate-800 text-slate-300 font-bold px-2 py-0.5 rounded-full">Updated Today</span>
+        <div class="section-header">
+            <div class="section-title">🔥 Current Stock List</div>
+            <div class="update-tag">Updated Today</div>
         </div>
 
-        <!-- Smart Dynamic Product List -->
-        <div class="space-y-3.5">
+        <div class="product-list">
             
-            <!-- Product Item 1 -->
-            <div class="bg-slate-950/60 border border-slate-800 rounded-2xl p-4 flex items-center justify-between hover:border-red-500/30 transition-all duration-300">
-                <div class="flex items-center space-x-4">
-                    <div class="w-16 h-16 bg-slate-900 border border-slate-800 rounded-xl flex items-center justify-center text-3xl shadow-inner">🔋</div>
-                    <div>
-                        <h3 class="font-bold text-sm text-white tracking-wide">Dynamic Handheld Power Blender</h3>
-                        <span class="inline-block bg-slate-800 text-[10px] font-semibold text-slate-400 px-2 py-0.5 rounded mt-0.5">📦 MOQ: 1 Carton (12 Pcs)</span>
-                        <p class="text-sm font-black text-red-500 mt-1">₦42,000 <span class="text-[10px] font-medium text-slate-400">/ctn</span></p>
+            <div class="product-card">
+                <div class="product-info">
+                    <div class="product-icon">🔋</div>
+                    <div class="product-details">
+                        <h3>Dynamic Handheld Power Blender</h3>
+                        <div class="moq-tag">📦 MOQ: 1 Carton (12 Pcs)</div>
+                        <div class="price">₦42,000 <span>/ctn</span></div>
                     </div>
                 </div>
-                <button onclick="toggleItem('Dynamic Handheld Power Blender', 42000, this)" class="bg-red-600 text-white text-xs font-bold px-4 py-2.5 rounded-xl hover:bg-red-700 transition duration-150 shadow-md shadow-red-600/10 whitespace-nowrap">
-                    Add
-                </button>
+                <button onclick="toggleItem('Dynamic Handheld Power Blender', 42000, this)" class="add-btn">Add</button>
             </div>
 
-            <!-- Product Item 2 -->
-            <div class="bg-slate-950/60 border border-slate-800 rounded-2xl p-4 flex items-center justify-between hover:border-red-500/30 transition-all duration-300">
-                <div class="flex items-center space-x-4">
-                    <div class="w-16 h-16 bg-slate-900 border border-slate-800 rounded-xl flex items-center justify-center text-3xl shadow-inner">🧴</div>
-                    <div>
-                        <h3 class="font-bold text-sm text-white tracking-wide">Premium Facial Massager Roller</h3>
-                        <span class="inline-block bg-slate-800 text-[10px] font-semibold text-slate-400 px-2 py-0.5 rounded mt-0.5">📦 MOQ: Half Pack (24 Pcs)</span>
-                        <p class="text-sm font-black text-red-500 mt-1">₦28,500 <span class="text-[10px] font-medium text-slate-400">/pack</span></p>
+            <div class="product-card">
+                <div class="product-info">
+                    <div class="product-icon">🧴</div>
+                    <div class="product-details">
+                        <h3>Premium Facial Massager Roller</h3>
+                        <div class="moq-tag">📦 MOQ: Half Pack (24 Pcs)</div>
+                        <div class="price">₦28,500 <span>/pack</span></div>
                     </div>
                 </div>
-                <button onclick="toggleItem('Premium Facial Massager Roller', 28500, this)" class="bg-red-600 text-white text-xs font-bold px-4 py-2.5 rounded-xl hover:bg-red-700 transition duration-150 shadow-md shadow-red-600/10 whitespace-nowrap">
-                    Add
-                </button>
+                <button onclick="toggleItem('Premium Facial Massager Roller', 28500, this)" class="add-btn">Add</button>
             </div>
 
-            <!-- Product Item 3 -->
-            <div class="bg-slate-950/60 border border-slate-800 rounded-2xl p-4 flex items-center justify-between hover:border-red-500/30 transition-all duration-300">
-                <div class="flex items-center space-x-4">
-                    <div class="w-16 h-16 bg-slate-900 border border-slate-800 rounded-xl flex items-center justify-center text-3xl shadow-inner">🏠</div>
-                    <div>
-                        <h3 class="font-bold text-sm text-white tracking-wide">Wireless Rechargeable LED Bulb</h3>
-                        <span class="inline-block bg-slate-800 text-[10px] font-semibold text-slate-400 px-2 py-0.5 rounded mt-0.5">📦 MOQ: 1 Dozen (12 Pcs)</span>
-                        <p class="text-sm font-black text-red-500 mt-1">₦19,800 <span class="text-[10px] font-medium text-slate-400">/doz</span></p>
+            <div class="product-card">
+                <div class="product-info">
+                    <div class="product-icon">🏠</div>
+                    <div class="product-details">
+                        <h3>Wireless Rechargeable LED Bulb</h3>
+                        <div class="moq-tag">📦 MOQ: 1 Dozen (12 Pcs)</div>
+                        <div class="price">₦19,800 <span>/doz</span></div>
                     </div>
                 </div>
-                <button onclick="toggleItem('Wireless Rechargeable LED Bulb', 19800, this)" class="bg-red-600 text-white text-xs font-bold px-4 py-2.5 rounded-xl hover:bg-red-700 transition duration-150 shadow-md shadow-red-600/10 whitespace-nowrap">
-                    Add
-                </button>
+                <button onclick="toggleItem('Wireless Rechargeable LED Bulb', 19800, this)" class="add-btn">Add</button>
             </div>
 
         </div>
 
-        <!-- Trust Signal Section -->
-        <p class="text-center text-[11px] text-slate-500 mt-8 leading-relaxed">
-            🔒 Secured ordering link custom built for Lovinno Awesome Enterprise by Samson. 
-        </p>
+        <div class="footer-note">
+            🔒 Secured ordering link custom built for Lovinno Awesome Enterprise by Samson.
+        </div>
     </main>
 
-    <!-- Fixed Bottom Sticky Order Control Center -->
-    <div class="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-slate-950 border-t border-slate-800 px-5 py-5 rounded-t-3xl shadow-2xl z-50">
-        <div class="flex justify-between items-center mb-4">
+    <div class="sticky-drawer">
+        <div class="drawer-metrics">
             <div>
-                <span class="text-[10px] text-slate-400 font-bold uppercase tracking-wider block">Estimated Cart Total</span>
-                <p id="cart-total" class="text-xl font-extrabold text-white">₦0</p>
+                <div class="label-total">Estimated Cart Total</div>
+                <div id="cart-total" class="amount">₦0</div>
             </div>
-            <span id="item-count" class="text-xs font-bold text-red-400 bg-red-950/60 border border-red-900/40 px-3 py-1 rounded-full">
-                0 Lots Selected
-            </span>
+            <div id="item-count" class="count-badge">0 Lots Selected</div>
         </div>
-        
-        <!-- Ultra-High Conversion WhatsApp Action Button -->
-        <button onclick="sendOrder()" class="w-full bg-red-600 hover:bg-red-700 text-white font-extrabold py-4 px-4 rounded-2xl flex items-center justify-center space-x-2 shadow-xl shadow-red-950 transition-all duration-300 tracking-wide text-sm">
-            <span>⚡ Test Compiled Order on WhatsApp</span>
-        </button>
+        <button onclick="sendOrder()" class="action-btn">⚡ Test Compiled Order on WhatsApp</button>
     </div>
 
-    <!-- Scripting Infrastructure -->
     <script>
         let selectedItems = {};
 
         function toggleItem(name, price, btn) {
-            if (selectedItems[name]) {
-                delete selectedItems[name];
-                btn.innerText = "Add";
-                btn.className = "bg-red-600 text-white text-xs font-bold px-4 py-2.5 rounded-xl hover:bg-red-700 transition duration-150 shadow-md shadow-red-600/10 whitespace-nowrap";
-            } else {
-                selectedItems[name] = price;
-                btn.innerText = "Selected ✓";
-                btn.className = "bg-emerald-600 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition duration-150 whitespace-nowrap";
-            }
-            updateCart();
-        }
-
-        function updateCart() {
-            let total = 0;
-            let count = 0;
-            for (let item in selectedItems) {
-                total += selectedItems[item];
-                count++;
-            }
-            document.getElementById('cart-total').innerText = "₦" + total.toLocaleString();
-            document.getElementById('item-count').innerText = count + " Lots Selected";
-        }
-
-        function sendOrder() {
-            if (Object.keys(selectedItems).length === 0) {
-                alert("Please tap 'Add' on at least one wholesale product to see how the automatic invoice compiling works!");
-                return;
-            }
-
-            // Using their exact corporate line extracted from the screenshot
-            const targetPhone = "2347062513741"; 
-            
-            let message = "Hello Lovinno Awesome Enterprise! 📦✨\n\n";
-            message += "I am using your dynamic 1-page catalog layout to compile my wholesale order package:\n";
-            message += "=============================\n\n";
-            
-            let total = 0;
-            for (let item in selectedItems) {
-                message += `🛍️ ${item}\n`;
-                message += `   ↳ Price: ₦${selectedItems[item].toLocaleString()}\n\n`;
-                total += selectedItems[item];
-            }
-            
-            message += "=============================\n";
-            message += `💰 TOTAL BULK INVOICE: ₦${total.toLocaleString()}\n\n`;
-            message += "Please cross-check your warehouse warehouse physical stock and confirm availability so I can make payment! 🚀";
-
-          
+            if (selectedItems[name]) {delete selectedItems[name];btn.innerText = "Add";btn.className = "add-btn";} else {selectedItems[name] = price;btn.innerText = "Selected ✓";btn.className = "add-btn selected-btn";}updateCart();}function updateCart() {let total = 0;let count = 0;for (let item in selectedItems) {total += selectedItems[item];count++;}document.getElementById('cart-total').innerText = "₦" + total.toLocaleString();document.getElementById('item-count').innerText = count + " Lots Selected";}function sendOrder() {if (Object.keys(selectedItems).length === 0) {alert("Please tap 'Add' on at least one wholesale product to see how the automatic invoice compiling works!");return;}const targetPhone = "2347062513741";let message = "Hello Lovinno Awesome Enterprise! 📦✨\n\n";message += "I am using your dynamic 1-page catalog layout to compile my wholesale order package:\n";message += "=============================\n\n";let total = 0;for (let item in selectedItems) {message += 🛍️ ${item}\n;message +=    ↳ Price: ₦${selectedItems[item].toLocaleString()}\n\n;total += selectedItems[item];}message += "=============================\n";message += 💰 TOTAL BULK INVOICE: ₦${total.toLocaleString()}\n\n;message += "Please cross-check your warehouse physical stock and confirm availability so I can make payment! 🚀";const encodedText = encodeURIComponent(message);window.open(https://wa.me{targetPhone}?text=${encodedText}, '_blank');}
